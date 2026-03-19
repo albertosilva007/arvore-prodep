@@ -43,21 +43,19 @@ def extrair_colunas(df, fonte):
                 return df[c].values
         return np.array([default]*n)
 
-    r['TIPO_VINCULO']    = pegar(['TIPO_VINCULO','Tipo_Vínculo','VINCULO'], 'DESCONHECIDO')
-    r['SITUACAO_VINCULO']= pegar(['SITUACAO_VINCULO'], 'ATIVO')
-    r['CATEGORIA']       = pegar(['CATEGORIA','DESCRICAO_CATEGORIA'], 'DESCONHECIDO')
-    r['REGIME_JURIDICO'] = pegar(['REGIME_JURIDICO','REGIMEJUR'], 'DESCONHECIDO')
-    r['FORMA_VACANCIA']  = pegar(['FORMA_VACANCIA','FORMAVAC','Vacância'], None)
-    r['DATA_EXERCICIO']  = pegar(['DATA_EXERCÍCIO','DATA_EXERCICIO','EXERCICIO','DT_EXERCICIO'], None)
+    r['TIPO_VINCULO']     = pegar(['TIPO_VINCULO','Tipo_Vínculo','VINCULO'], 'DESCONHECIDO')
+    r['SITUACAO_VINCULO'] = pegar(['SITUACAO_VINCULO'], 'ATIVO')
+    r['CATEGORIA']        = pegar(['CATEGORIA','DESCRICAO_CATEGORIA'], 'DESCONHECIDO')
+    r['REGIME_JURIDICO']  = pegar(['REGIME_JURIDICO','REGIMEJUR'], 'DESCONHECIDO')
+    r['FORMA_VACANCIA']   = pegar(['FORMA_VACANCIA','FORMAVAC','Vacância'], None)
+    r['DATA_EXERCICIO']   = pegar(['DATA_EXERCÍCIO','DATA_EXERCICIO','EXERCICIO','DT_EXERCICIO'], None)
 
-    # Se não tem SITUACAO_VINCULO, inferir de FORMAVAC
     if not any(c in df.columns for c in ['SITUACAO_VINCULO']):
         vac_col = pegar(['FORMAVAC','Vacância'], None)
         r['SITUACAO_VINCULO'] = ['DESLIGADO' if pd.notna(v) and str(v).strip()!='' else 'ATIVO' for v in vac_col]
 
     return r
 
-@st.cache_data
 def processar(serv_b, contr_b, vac_b, nom_b):
     frames = []
 
